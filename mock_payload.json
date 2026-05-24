@@ -1,0 +1,64 @@
+{
+  "data": {
+    "style": "cyberpunk",
+    "style_label": "赛博朋克",
+    "scenes": [
+      {
+        "scene_name": "霓虹下的初遇",
+        "plot": "雨夜的九龙城寨顶层酒馆，黑客凯穿过湿漉漉的全息广告，走向角落那个戴着银色义眼的女人。她递过一张写着坐标的金属卡片——这就是任务开始的暗号。",
+        "characters": ["凯", "银瞳"],
+        "emotion": "克制的悬疑",
+        "image_prompt": "lone hooded hacker walks toward a woman with silver chrome eye in a smoky neon bar, rain-slick windows reflect holographic ads, low-angle wide shot, magenta and cyan rim lighting, 35mm anamorphic, neon-soaked dystopia, holographic interfaces, rain-slick streets, magenta and cyan, Blade Runner aesthetic"
+      },
+      {
+        "scene_name": "数据黑市",
+        "plot": "凯潜入地下数据市场寻找加密密钥。摊主们用神经接口直接传输信息，他在第三个摊位发现了与银瞳同款的金属卡片——有人在他之前买过同样的情报。",
+        "characters": ["凯", "数据贩子"],
+        "emotion": "紧绷的警觉",
+        "image_prompt": "underground cyber bazaar, vendors with neural ports trade data via glowing fiber cables, protagonist examines a metallic card under ultraviolet light, medium shot, shallow depth of field, dense crowd bokeh, neon-soaked dystopia, holographic interfaces, rain-slick streets, magenta and cyan, Blade Runner aesthetic"
+      },
+      {
+        "scene_name": "塔顶追踪",
+        "plot": "无人机群锁定了凯的位置，他沿着摩天楼外墙的霓虹管道向上攀爬。银瞳的声音通过耳机传来：「再往上三层，找写着汉字『忘』的窗户。」",
+        "characters": ["凯", "银瞳"],
+        "emotion": "肾上腺素",
+        "image_prompt": "hacker climbs neon-lit pipes on a kilometer-tall megabuilding facade, drone swarm circles below shooting laser scanners, vertical composition, rain pours sideways, magenta haze, dynamic motion blur, cinematic, neon-soaked dystopia, holographic interfaces, rain-slick streets, magenta and cyan, Blade Runner aesthetic"
+      },
+      {
+        "scene_name": "记忆密室",
+        "plot": "「忘」字窗户后是一间记忆移植诊所。凯认出了主刀医生——那是十年前抹去他童年的人。银瞳从阴影里走出来，「你的记忆，今晚物归原主。」",
+        "characters": ["凯", "银瞳", "陈医生"],
+        "emotion": "冷彻骨髓",
+        "image_prompt": "sterile cyberpunk clinic with memory transfer chair, surgeon stands frozen as protagonist enters, woman with chrome eye emerges from shadow, cold blue medical light pierces magenta neon outside window, three-shot composition, anamorphic flare, neon-soaked dystopia, holographic interfaces, rain-slick streets, magenta and cyan, Blade Runner aesthetic"
+      },
+      {
+        "scene_name": "记忆回流",
+        "plot": "凯戴上头盔的瞬间，被抹去的十年涌入大脑：他原本是企业的实验体，银瞳是他的双胞胎姐姐，他们的父亲就是杀害他们母亲的元凶。",
+        "characters": ["凯", "银瞳"],
+        "emotion": "撕裂",
+        "image_prompt": "extreme close-up of male face wearing transparent neural helmet, eyes glowing with cascading data streams, fragmented holographic memories swirl around him, tears mix with magenta light, macro lens, dramatic underlit composition, neon-soaked dystopia, holographic interfaces, rain-slick streets, magenta and cyan, Blade Runner aesthetic"
+      },
+      {
+        "scene_name": "企业总部的雨",
+        "plot": "兄妹站在企业大厦的旋转门外。银瞳举起电磁枪：「我等了十年，等一个能开门的人。」凯把识别芯片插入读卡器，玻璃门缓缓开启，雨水跟着倒灌进去。",
+        "characters": ["凯", "银瞳"],
+        "emotion": "决断",
+        "image_prompt": "two figures stand before a corporate skyscraper revolving door at night, woman raises EMP pistol while man inserts chip into reader, rain streams down floor-to-ceiling glass, two-shot wide angle, deep shadows, towering scale, neon-soaked dystopia, holographic interfaces, rain-slick streets, magenta and cyan, Blade Runner aesthetic"
+      },
+      {
+        "scene_name": "父子对峙",
+        "plot": "在顶层的全景办公室，父亲坐在转椅上等他们，背后是整座城市的霓虹。「我把你们造出来，是因为这座城市需要有人替它做选择。」银瞳的枪口对准了父亲的眉心。",
+        "characters": ["凯", "银瞳", "父亲"],
+        "emotion": "宿命",
+        "image_prompt": "panoramic executive office, elderly man in suit sits in leather chair backlit by entire cyberpunk megacity at night, son and daughter approach with weapons drawn, symmetrical wide shot, silhouette composition, magenta city glow, neon-soaked dystopia, holographic interfaces, rain-slick streets, magenta and cyan, Blade Runner aesthetic"
+      },
+      {
+        "scene_name": "黎明的代码",
+        "plot": "天亮前，凯在企业核心服务器写下最后一行代码：他没有摧毁系统，而是把它公开了。银瞳问：「这样真的更好吗？」凯望向窗外渐亮的天空，没有回答。",
+        "characters": ["凯", "银瞳"],
+        "emotion": "未决的释然",
+        "image_prompt": "lone hacker types last line of code on server room console at dawn, sister watches from behind, magenta neon fades as cold blue morning light enters through tall windows, side profile, contemplative atmosphere, soft transition lighting, neon-soaked dystopia, holographic interfaces, rain-slick streets, magenta and cyan, Blade Runner aesthetic"
+      }
+    ]
+  }
+}

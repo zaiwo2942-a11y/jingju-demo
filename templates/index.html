@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>镜剧 · 把剧本变成一组可拍的画面</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #fafaf7;
+            --bg-soft: #f4f1ea;
+            --ink: #0a0a0a;
+            --ink-soft: #6e6e73;
+            --ink-faint: #a1a1a6;
+            --line: #d2d2d7;
+            --line-soft: #ececec;
+            --paper: #fff;
+            --accent: #1d1d1f;
+            --accent-hover: #000;
+            --gold: #b08a3e;
+        }
+        html, body { background: var(--bg); color: var(--ink); }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            font-weight: 400;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 1200px 700px at 10% -15%, rgba(176, 138, 62, 0.06), transparent 55%),
+                radial-gradient(ellipse 900px 600px at 95% 115%, rgba(99, 102, 241, 0.04), transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* NAV */
+        .nav {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 48px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+        .brand-glyph {
+            display: inline-flex;
+            color: var(--ink);
+        }
+        .brand-glyph svg { width: 22px; height: 22px; }
+        .brand-name {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: 0.18em;
+            color: var(--ink);
+        }
+        .nav-meta {
+            font-size: 12px;
+            color: var(--ink-soft);
+            letter-spacing: 0.05em;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 32px 32px 120px;
+        }
+
+        /* HERO */
+        .hero { text-align: center; margin: 48px 0 56px; }
+        .eyebrow {
+            display: inline-block;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            padding: 6px 14px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            margin-bottom: 28px;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        h1 {
+            font-family: 'Noto Serif SC', 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: clamp(40px, 6vw, 64px);
+            line-height: 1.05;
+            letter-spacing: -0.025em;
+            margin-bottom: 20px;
+        }
+        h1 .accent {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 400;
+            color: var(--ink-soft);
+        }
+        .lede {
+            font-size: 17px;
+            color: var(--ink-soft);
+            max-width: 540px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* HOW IT WORKS */
+        .how {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 0 0 56px;
+        }
+        @media (max-width: 720px) { .how { grid-template-columns: 1fr; } }
+        .how-step {
+            background: var(--paper);
+            border: 1px solid var(--line-soft);
+            border-radius: 16px;
+            padding: 24px 24px 26px;
+            position: relative;
+            transition: border-color 180ms ease, transform 180ms ease;
+        }
+        .how-step:hover {
+            border-color: var(--line);
+            transform: translateY(-1px);
+        }
+        .how-num {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 500;
+            font-size: 28px;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 14px;
+        }
+        .how-title {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+        .how-desc {
+            font-size: 13px;
+            color: var(--ink-soft);
+            line-height: 1.6;
+        }
+
+        /* CARD */
+        .card {
+            background: var(--paper);
+            border: 1px solid var(--line-soft);
+            border-radius: 22px;
+            padding: 40px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02), 0 10px 40px -10px rgba(0,0,0,0.06);
+            margin-bottom: 18px;
+        }
+        .card:last-child { margin-bottom: 0; }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px; height: 22px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            font-family: 'Playfair Display', serif;
+            font-size: 12px;
+            color: var(--ink);
+            background: var(--bg);
+        }
+
+        /* Dropzone */
+        .dropzone {
+            position: relative;
+            border: 1.5px dashed var(--line);
+            border-radius: 16px;
+            padding: 56px 32px;
+            text-align: center;
+            transition: all 240ms cubic-bezier(.4,0,.2,1);
+            cursor: pointer;
+            background: var(--bg);
+        }
+        .dropzone:hover { border-color: var(--ink); background: #fff; transform: translateY(-1px); }
+        .dropzone.dragover {
+            border-color: var(--ink);
+            background: #fff;
+            border-style: solid;
+            box-shadow: 0 0 0 6px rgba(10,10,10,0.04);
+        }
+        .dropzone.has-file { border-style: solid; border-color: var(--ink); background: #fff; }
+        .dz-icon {
+            width: 44px; height: 44px;
+            margin: 0 auto 18px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 12px;
+            background: var(--bg);
+            border: 1px solid var(--line-soft);
+        }
+        .dz-icon svg { width: 22px; height: 22px; stroke: var(--ink); stroke-width: 1.5; fill: none; }
+        .dz-title { font-size: 17px; font-weight: 500; margin-bottom: 6px; }
+        .dz-hint { font-size: 13px; color: var(--ink-soft); }
+        .dz-hint .link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+        .file-input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+
+        .file-chip {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            background: var(--bg);
+            border-radius: 10px;
+            margin-top: 16px;
+            text-align: left;
+        }
+        .file-chip.show { display: flex; }
+        .file-chip .doc-name { font-weight: 500; font-size: 13px; }
+        .file-chip .doc-size { color: var(--ink-soft); font-size: 12px; }
+        .file-chip .remove {
+            margin-left: auto;
+            border: 0; background: transparent;
+            color: var(--ink-soft);
+            cursor: pointer; padding: 4px 8px;
+            font-size: 12px;
+            font-family: inherit;
+        }
+        .file-chip .remove:hover { color: var(--ink); }
+
+        /* Style grid */
+        .style-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        @media (max-width: 640px) { .style-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        .style-card {
+            position: relative;
+            border: 1px solid var(--line-soft);
+            border-radius: 14px;
+            padding: 20px 18px;
+            cursor: pointer;
+            transition: all 180ms ease;
+            background: #fff;
+            overflow: hidden;
+        }
+        .style-card:hover { border-color: var(--ink); transform: translateY(-1px); }
+        .style-card input { position: absolute; opacity: 0; pointer-events: none; }
+        .style-card .glyph {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-style: italic;
+            color: var(--ink-soft);
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+        .style-card .name {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+        .style-card .desc { font-size: 12px; color: var(--ink-soft); line-height: 1.4; }
+        .style-card.active {
+            border-color: var(--ink);
+            background: var(--ink);
+            color: #fff;
+        }
+        .style-card.active .glyph, .style-card.active .desc { color: rgba(255,255,255,0.6); }
+        .style-card.active::after {
+            content: '';
+            position: absolute;
+            top: 14px; right: 14px;
+            width: 6px; height: 6px;
+            background: #fff;
+            border-radius: 50%;
+        }
+
+        /* Scene slider */
+        .slider-wrap {
+            background: #fff;
+            border: 1px solid var(--line-soft);
+            border-radius: 14px;
+            padding: 24px 28px;
+        }
+        .slider-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 18px;
+        }
+        .slider-label { font-size: 14px; color: var(--ink-soft); }
+        .slider-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 44px;
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+        .slider-value .unit { font-size: 14px; color: var(--ink-soft); font-style: italic; margin-left: 6px; font-weight: 400; }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 2px;
+            background: var(--line);
+            border-radius: 1px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px; height: 22px;
+            background: var(--ink);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: transform 120ms ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+        input[type="range"]::-moz-range-thumb {
+            width: 22px; height: 22px;
+            background: var(--ink);
+            border-radius: 50%;
+            cursor: pointer;
+            border: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .scale {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--ink-soft);
+            letter-spacing: 0.05em;
+        }
+
+        .section { margin-bottom: 36px; }
+        .section:last-child { margin-bottom: 0; }
+
+        .submit-row {
+            margin-top: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .submit-note { font-size: 12px; color: var(--ink-soft); }
+        .submit-btn {
+            position: relative;
+            border: 0;
+            background: var(--ink);
+            color: #fff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 16px 36px;
+            border-radius: 999px;
+            cursor: pointer;
+            letter-spacing: 0.01em;
+            transition: all 180ms ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .submit-btn:hover:not(:disabled) {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px -8px rgba(0,0,0,0.4);
+        }
+        .submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .submit-btn svg { width: 14px; height: 14px; }
+
+        .link-btn {
+            display: inline-block;
+            padding: 14px 24px;
+            color: var(--ink);
+            text-decoration: none;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            font-size: 14px;
+            transition: all 180ms ease;
+            cursor: pointer;
+            background: transparent;
+            font-family: inherit;
+        }
+        .link-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+
+        /* Progress overlay */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(250, 250, 247, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 400ms ease;
+        }
+        .overlay.show { display: flex; opacity: 1; }
+        .overlay-inner { text-align: center; max-width: 460px; padding: 0 32px; }
+        .overlay-eyebrow {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            margin-bottom: 24px;
+        }
+        .overlay h2 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+        .overlay .status {
+            font-size: 14px;
+            color: var(--ink-soft);
+            margin-bottom: 40px;
+            height: 20px;
+            transition: opacity 200ms;
+        }
+        .progress-track {
+            height: 3px;
+            background: var(--line);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        .progress-bar {
+            height: 100%;
+            background: var(--ink);
+            width: 0%;
+            border-radius: 2px;
+            transition: width 600ms cubic-bezier(.4,0,.2,1);
+        }
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--ink-soft);
+            letter-spacing: 0.04em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 12px;
+            color: var(--ink-faint);
+            letter-spacing: 0.08em;
+        }
+        .footer .sep { margin: 0 8px; opacity: 0.4; }
+
+        /* RESULT VIEW */
+        .result-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 18px;
+            background: var(--paper);
+            border: 1px solid var(--line-soft);
+            border-radius: 999px;
+            font-size: 13px;
+            color: var(--ink-soft);
+            margin-bottom: 28px;
+        }
+        .result-meta .dot {
+            display: inline-block;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+        .result-meta strong { color: var(--ink); font-weight: 500; }
+
+        .result-scene {
+            background: var(--paper);
+            border: 1px solid var(--line-soft);
+            border-radius: 22px;
+            padding: 32px 36px;
+            margin-bottom: 14px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02), 0 10px 40px -10px rgba(0,0,0,0.06);
+            transition: transform 180ms ease;
+        }
+        .result-scene:hover { transform: translateY(-1px); }
+        .result-scene-head {
+            display: grid;
+            grid-template-columns: 56px 1fr auto;
+            gap: 18px;
+            align-items: start;
+            margin-bottom: 18px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--line-soft);
+        }
+        .result-scene-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            font-weight: 600;
+            color: var(--ink-soft);
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+        .result-scene-title h2 {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700;
+            font-size: 22px;
+            letter-spacing: -0.01em;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        .result-scene-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .result-chip {
+            padding: 4px 12px;
+            font-size: 12px;
+            background: var(--bg);
+            border-radius: 999px;
+            color: var(--ink);
+            font-weight: 500;
+        }
+        .result-emotion {
+            display: inline-block;
+            padding: 6px 14px;
+            background: var(--ink);
+            color: #fff;
+            font-size: 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+            letter-spacing: 0.04em;
+            align-self: center;
+        }
+        .result-scene-plot {
+            font-family: 'Noto Serif SC', Georgia, serif;
+            font-size: 15px;
+            line-height: 1.75;
+            color: var(--ink);
+        }
+
+        .build-cta {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 24px;
+        }
+        .build-text { color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+        .build-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .download-area {
+            display: none;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .download-area.show { display: flex; }
+
+        .flash {
+            background: #fff;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="nav">
+    <div class="brand">
+        <span class="brand-glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <rect x="9" y="9" width="6" height="6" rx="0.5"/>
+            </svg>
+        </span>
+        <span class="brand-name">镜剧</span>
+    </div>
+    <div class="nav-meta">v1.0</div>
+</nav>
+
+<!-- ============ FORM VIEW ============ -->
+<div class="container" id="formView">
+
+    <header class="hero">
+        <div class="eyebrow">把剧本 PDF 变成可拍的画面</div>
+        <h1>一份 PDF,<br><span class="accent">一场互动剧本。</span></h1>
+        <p class="lede">上传剧本，选定氛围。几分钟后拿到一组可独立运行的暗色风格场景网页。</p>
+    </header>
+
+    <section class="how">
+        <div class="how-step">
+            <div class="how-num">01</div>
+            <div class="how-title">上传剧本</div>
+            <div class="how-desc">把剧本、小说或任意故事文本以 PDF 形式上传(50MB 以内)。</div>
+        </div>
+        <div class="how-step">
+            <div class="how-num">02</div>
+            <div class="how-title">选定风格</div>
+            <div class="how-desc">从六种叙事氛围里挑一种，再选定场景数量。</div>
+        </div>
+        <div class="how-step">
+            <div class="how-num">03</div>
+            <div class="how-title">下载网页</div>
+            <div class="how-desc">几分钟后，下载一份打包好的暗色互动场景网站。</div>
+        </div>
+    </section>
+
+    <div id="formFlash"></div>
+
+    <form id="genForm" class="card">
+
+        <div class="section">
+            <div class="step"><span class="step-num">1</span><span>上传源文件</span></div>
+            <div class="dropzone" id="dropzone">
+                <div class="dz-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 4v12m0-12l-4 4m4-4l4 4M4 20h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="dz-title">拖拽 PDF 到此处</div>
+                <div class="dz-hint">或 <span class="link">点击选择文件</span> · 最大 50MB</div>
+                <input type="file" name="file" id="fileInput" class="file-input" accept="application/pdf" required>
+            </div>
+            <div class="file-chip" id="fileChip">
+                <div class="dz-icon" style="margin: 0; width: 36px; height: 36px;">
+                    <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div>
+                    <div class="doc-name" id="fileName">—</div>
+                    <div class="doc-size" id="fileSize">—</div>
+                </div>
+                <button type="button" class="remove" id="removeFile">移除</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="step"><span class="step-num">2</span><span>选择叙事风格</span></div>
+            <div class="style-grid">
+                <label class="style-card active">
+                    <input type="radio" name="style" value="modern_mystery" checked>
+                    <div class="glyph">M</div>
+                    <div class="name">现代悬疑</div>
+                    <div class="desc">冷峻 · 都市 · 心理博弈</div>
+                </label>
+                <label class="style-card">
+                    <input type="radio" name="style" value="republican">
+                    <div class="glyph">R</div>
+                    <div class="name">民国风情</div>
+                    <div class="desc">旧上海 · 谍影 · 名伶</div>
+                </label>
+                <label class="style-card">
+                    <input type="radio" name="style" value="wuxia">
+                    <div class="glyph">W</div>
+                    <div class="name">古风武侠</div>
+                    <div class="desc">江湖 · 恩怨 · 庙堂</div>
+                </label>
+                <label class="style-card">
+                    <input type="radio" name="style" value="cyberpunk">
+                    <div class="glyph">C</div>
+                    <div class="name">赛博朋克</div>
+                    <div class="desc">霓虹 · 义体 · 数据流</div>
+                </label>
+                <label class="style-card">
+                    <input type="radio" name="style" value="campus">
+                    <div class="glyph">Y</div>
+                    <div class="name">校园青春</div>
+                    <div class="desc">荷尔蒙 · 秘密 · 旧夏</div>
+                </label>
+                <label class="style-card">
+                    <input type="radio" name="style" value="noir">
+                    <div class="glyph">N</div>
+                    <div class="name">黑色电影</div>
+                    <div class="desc">阴影 · 罪案 · 雨夜</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="step"><span class="step-num">3</span><span>场景密度</span></div>
+            <div class="slider-wrap">
+                <div class="slider-head">
+                    <div class="slider-label">生成的场景数量</div>
+                    <div class="slider-value"><span id="sceneCount">12</span><span class="unit">scenes</span></div>
+                </div>
+                <input type="range" name="scenes" id="sceneSlider" min="8" max="20" value="12" step="1">
+                <div class="scale">
+                    <span>8 · 紧凑</span>
+                    <span>14 · 标准</span>
+                    <span>20 · 史诗</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="submit-row">
+            <div class="submit-note">生成约需 1–3 分钟</div>
+            <button type="submit" class="submit-btn" id="submitBtn">
+                开始生成
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+        </div>
+
+    </form>
+</div>
+
+<!-- ============ RESULT VIEW ============ -->
+<div class="container" id="resultView" hidden>
+
+    <header class="hero">
+        <div class="eyebrow">已为你生成</div>
+        <h1>你的剧本，<br><span class="accent">已经成形。</span></h1>
+        <p class="lede">下方是每一场的标题、人物与剧情走向。可在此预览，或打包成可独立运行的网页带走。</p>
+        <div style="margin-top: 28px;">
+            <div class="result-meta">
+                <span class="dot"></span>
+                <span><strong id="resultStyleLabel">—</strong></span>
+                <span style="opacity:0.4;">·</span>
+                <span><strong id="resultSceneCount">—</strong> 个场景</span>
+            </div>
+        </div>
+    </header>
+
+    <div id="resultFlash"></div>
+
+    <div id="sceneCards"></div>
+
+    <div class="card build-cta">
+        <div class="step"><span class="step-num">↓</span><span>打包下载</span></div>
+        <p class="build-text">把所有场景打包成一份可独立运行的暗色网站(含目录页 + 每场详情页)，下载为 zip。</p>
+        <div class="build-actions">
+            <button class="submit-btn" id="buildBtn" type="button">
+                生成可下载网页
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14m-7-7l7 7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="download-area" id="downloadArea">
+                <a class="submit-btn" id="downloadLink" href="#" download>下载 zip</a>
+                <a class="link-btn" id="previewLink" href="#" target="_blank">浏览器预览</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="submit-row">
+        <div class="submit-note">生成结果已为你保留</div>
+        <button class="link-btn" id="restartBtn" type="button">再生成一份</button>
+    </div>
+
+</div>
+
+<div class="footer">镜剧<span class="sep">·</span>把剧本变成可拍的画面</div>
+
+<!-- Progress overlay -->
+<div class="overlay" id="overlay">
+    <div class="overlay-inner">
+        <div class="overlay-eyebrow">正在生成</div>
+        <h2 id="overlayTitle">正在构筑你的世界</h2>
+        <div class="status" id="overlayStatus">准备就绪…</div>
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="progress-meta">
+            <span id="progressStage">阶段 0 / 5</span>
+            <span id="progressPct">0%</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const dz = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const fileChip = document.getElementById('fileChip');
+    const fileName = document.getElementById('fileName');
+    const fileSize = document.getElementById('fileSize');
+    const removeBtn = document.getElementById('removeFile');
+    const slider = document.getElementById('sceneSlider');
+    const sceneCount = document.getElementById('sceneCount');
+    const form = document.getElementById('genForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formView = document.getElementById('formView');
+    const resultView = document.getElementById('resultView');
+
+    const overlay = document.getElementById('overlay');
+    const overlayStatus = document.getElementById('overlayStatus');
+    const progressBar = document.getElementById('progressBar');
+    const progressPct = document.getElementById('progressPct');
+    const progressStage = document.getElementById('progressStage');
+
+    function fmtSize(b) {
+        if (b < 1024) return b + ' B';
+        if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+        return (b / 1024 / 1024).toFixed(2) + ' MB';
+    }
+    function escapeHtml(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+            '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+        })[c]);
+    }
+    function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+    function setProgress(pct, label, stageText) {
+        progressBar.style.width = pct + '%';
+        progressPct.textContent = pct + '%';
+        progressStage.textContent = stageText;
+        overlayStatus.style.opacity = 0;
+        setTimeout(() => {
+            overlayStatus.textContent = label;
+            overlayStatus.style.opacity = 1;
+        }, 160);
+    }
+    function showFlash(containerId, msg) {
+        document.getElementById(containerId).innerHTML =
+            `<div class="flash">${escapeHtml(msg)}</div>`;
+    }
+    function clearFlash(containerId) {
+        document.getElementById(containerId).innerHTML = '';
+    }
+    async function safeParseJson(resp) {
+        const text = await resp.text();
+        try {
+            return JSON.parse(text);
+        } catch (_) {
+            // Non-JSON body (e.g., HTML 413 page from Werkzeug)
+            return { ok: false, error: resp.status >= 500
+                ? '服务暂时不可用,请稍后再试'
+                : resp.status === 413
+                    ? '文件超过 50MB 上限'
+                    : '请求异常 (' + resp.status + ')' };
+        }
+    }
+
+    function showFile(f) {
+        fileName.textContent = f.name;
+        fileSize.textContent = fmtSize(f.size);
+        fileChip.classList.add('show');
+        dz.classList.add('has-file');
+    }
+    fileInput.addEventListener('change', e => {
+        if (e.target.files[0]) showFile(e.target.files[0]);
+    });
+    ['dragenter', 'dragover'].forEach(ev => {
+        dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('dragover'); });
+    });
+    ['dragleave', 'drop'].forEach(ev => {
+        dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('dragover'); });
+    });
+    dz.addEventListener('drop', e => {
+        const f = e.dataTransfer.files[0];
+        if (f && f.type === 'application/pdf') {
+            const dt = new DataTransfer();
+            dt.items.add(f);
+            fileInput.files = dt.files;
+            showFile(f);
+        }
+    });
+    removeBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        fileInput.value = '';
+        fileChip.classList.remove('show');
+        dz.classList.remove('has-file');
+    });
+
+    document.querySelectorAll('.style-card').forEach(card => {
+        card.addEventListener('click', () => {
+            document.querySelectorAll('.style-card').forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+            card.querySelector('input').checked = true;
+        });
+    });
+    slider.addEventListener('input', e => sceneCount.textContent = e.target.value);
+
+    let currentProjectId = null;
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!fileInput.files[0]) return;
+        clearFlash('formFlash');
+
+        submitBtn.disabled = true;
+        overlay.classList.add('show');
+
+        let creepTimer = null;
+        try {
+            setProgress(15, '正在上传源文件…', '阶段 1 / 5');
+            const fd = new FormData();
+            fd.append('file', fileInput.files[0]);
+            const uploadResp = await fetch('/upload', { method: 'POST', body: fd });
+            const uploadJson = await safeParseJson(uploadResp);
+            if (!uploadJson.ok) throw new Error(uploadJson.error || '上传失败');
+
+            setProgress(28, '正在解析剧本结构…', '阶段 2 / 5');
+
+            const stages = [
+                { pct: 45, label: '梳理人物与时间线…',     stage: '阶段 3 / 5' },
+                { pct: 65, label: '构思分镜节奏…',         stage: '阶段 4 / 5' },
+                { pct: 85, label: '渲染每一场的画面…',     stage: '阶段 5 / 5' }
+            ];
+            let idx = 0;
+            creepTimer = setInterval(() => {
+                if (idx >= stages.length) return;
+                const s = stages[idx++];
+                setProgress(s.pct, s.label, s.stage);
+            }, 6000);
+
+            const style = document.querySelector('input[name=style]:checked').value;
+            const scenes = parseInt(slider.value, 10);
+            const genResp = await fetch('/generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ file_id: uploadJson.file_id, style, scenes })
+            });
+            const genJson = await safeParseJson(genResp);
+            clearInterval(creepTimer);
+            creepTimer = null;
+            if (!genJson.ok) throw new Error(genJson.error || '生成失败');
+
+            setProgress(100, '完成', '完成');
+            await sleep(500);
+
+            currentProjectId = genJson.project_id;
+            renderResults(genJson.scenes, genJson.style_label);
+
+            overlay.classList.remove('show');
+            formView.hidden = true;
+            resultView.hidden = false;
+            window.scrollTo({ top: 0, behavior: 'instant' });
+
+        } catch (err) {
+            if (creepTimer) clearInterval(creepTimer);
+            overlay.classList.remove('show');
+            submitBtn.disabled = false;
+            const msg = (err && err.message) ? err.message : '生成失败,请重试';
+            showFlash('formFlash', msg);
+        }
+    });
+
+    function renderResults(scenes, styleLabel) {
+        document.getElementById('resultStyleLabel').textContent = styleLabel || '—';
+        document.getElementById('resultSceneCount').textContent = scenes.length;
+
+        const html = scenes.map((s, i) => {
+            const idx = String(i + 1).padStart(2, '0');
+            const chars = (s.characters || []).map(c =>
+                `<span class="result-chip">${escapeHtml(c)}</span>`
+            ).join('');
+            return `
+                <div class="result-scene">
+                    <div class="result-scene-head">
+                        <div class="result-scene-num">${idx}</div>
+                        <div class="result-scene-title">
+                            <h2>${escapeHtml(s.scene_name)}</h2>
+                            <div class="result-scene-tags">${chars}</div>
+                        </div>
+                        <div class="result-emotion">${escapeHtml(s.emotion)}</div>
+                    </div>
+                    <p class="result-scene-plot">${escapeHtml(s.plot)}</p>
+                </div>
+            `;
+        }).join('');
+
+        document.getElementById('sceneCards').innerHTML = html;
+    }
+
+    const buildBtn = document.getElementById('buildBtn');
+    const downloadArea = document.getElementById('downloadArea');
+    const downloadLink = document.getElementById('downloadLink');
+    const previewLink = document.getElementById('previewLink');
+
+    buildBtn.addEventListener('click', async () => {
+        if (!currentProjectId) return;
+        clearFlash('resultFlash');
+
+        const originalHtml = buildBtn.innerHTML;
+        buildBtn.disabled = true;
+        buildBtn.innerHTML = '正在打包…';
+
+        try {
+            const resp = await fetch('/build-site', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ project_id: currentProjectId })
+            });
+            const j = await safeParseJson(resp);
+            if (!j.ok) throw new Error(j.error || '打包失败');
+
+            downloadLink.href = j.download_url;
+            previewLink.href = j.preview_url;
+            buildBtn.hidden = true;
+            downloadArea.classList.add('show');
+        } catch (err) {
+            buildBtn.disabled = false;
+            buildBtn.innerHTML = originalHtml;
+            const msg = (err && err.message) ? err.message : '打包失败,请重试';
+            showFlash('resultFlash', msg);
+        }
+    });
+
+    document.getElementById('restartBtn').addEventListener('click', () => {
+        window.location.reload();
+    });
+</script>
+
+</body>
+</html>
